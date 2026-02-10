@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⇨🅜A̸🅧⇦ 𝐀𝐑𝐘𝐀𝐍 𝐋𝐄𝐀𝐃𝐄𝐑 🎀🟢</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Arial', sans-serif; }
+        /* Full Screen Background */
+        iframe { width: 100%; height: 100%; border: none; }
+        /* Ultra Mini Black Box */
+        #main-box { position: absolute; top: 50px; left: 20px; width: 160px; background: #000000 !important; border-radius: 12px; padding: 12px 10px; z-index: 999999; text-align: center; border: 2px solid; animation: borderGlow 4s linear infinite; cursor: grab; touch-action: none; }
+        
+        @keyframes borderGlow { 
+            0% { border-color: red; box-shadow: 0 0 20px red, inset 0 0 10px red; } 
+            25% { border-color: #00ff00; box-shadow: 0 0 20px #00ff00, inset 0 0 10px #00ff00; }
+            50% { border-color: cyan; box-shadow: 0 0 20px cyan, inset 0 0 10px cyan; } 
+            75% { border-color: #ff00ff; box-shadow: 0 0 20px #ff00ff, inset 0 0 10px #ff00ff; }
+            100% { border-color: red; box-shadow: 0 0 20px red, inset 0 0 10px red; } 
+        }
+
+        .title { font-size: 11px; font-weight: bold; margin-bottom: 10px; animation: textGlow 4s linear infinite; }
+        @keyframes textGlow { 
+            0% { color: red; text-shadow: 0 0 5px red; } 
+            50% { color: cyan; text-shadow: 0 0 5px cyan; } 
+            100% { color: red; text-shadow: 0 0 5px red; } 
+        }
+
+        input { width: 85%; padding: 6px; font-size: 10px; border-radius: 5px; border: 1px solid #333; background: #111; color: #fff; margin-bottom: 8px; outline: none; }
+        .btn { width: 90%; padding: 7px; font-size: 11px; font-weight: bold; color: white; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 6px; background: linear-gradient(45deg, #7b2ff7, #21d4fd); display: inline-block; text-decoration: none; }
+        #prediction-view { display: none; }
+        .timer-label { color: #888; font-size: 9px; letter-spacing: 1px; } 
+        .timer-val { font-size: 18px; color: #fff; margin-bottom: 5px; font-weight: bold; } 
+        .res-val { font-size: 26px; font-weight: 900; margin-top: 5px; display: inline-block; animation: pulse 0.8s infinite alternate; }
+        
+        @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.2); } }
+        hr { border: 0; border-top: 1px solid #222; margin: 8px 0; }
+    </style>
+</head>
+<body>
+
+<iframe src="https://hgnice.bet/#/register?invitationCode=127111761921"></iframe>
+
+<div id="main-box">
+    <div class="title">⇨🅜A̸🅧⇦ 𝐀𝐑𝐘𝐀𝐍 𝐋𝐄𝐀𝐃𝐄𝐑 🎀🟢</div>
+    <div id="login-view">
+        <input type="password" id="pass" placeholder="Enter Key">
+        <button class="btn" onclick="login()">LOGIN</button>
+        <a href="https://t.me/owner_rajbi_Boss" class="btn">BUY KEY</a>
+    </div>
+
+    <div id="prediction-view">
+        <div class="timer-label">30S TIMER</div>
+        <div class="timer-val" id="timer">00:30</div>
+        <hr>
+        <div class="timer-label">NEXT RESULT</div>
+        <div id="result" class="res-val">...</div>
+    </div>
+</div>
+
+<script>
+    // --- Drag System ---
+    const box = document.getElementById("main-box");
+    let isDragging = false;
+    let x, y;
+
+    const start = (e) => {
+        isDragging = true;
+        const ev = e.touches ? e.touches[0] : e;
+        x = ev.clientX - box.offsetLeft;
+        y = ev.clientY - box.offsetTop;
+    };
+    const move = (e) => {
+        if (!isDragging) return;
+        const ev = e.touches ? e.touches[0] : e;
+        box.style.left = (ev.clientX - x) + "px";
+        box.style.top = (ev.clientY - y) + "px";
+    };
+    const stop = () => isDragging = false;
+
+    box.addEventListener("mousedown", start);
+    document.addEventListener("mousemove", move);
+    document.addEventListener("mouseup", stop);
+    box.addEventListener("touchstart", start);
+    document.addEventListener("touchmove", move);
+    document.addEventListener("touchend", stop);
+
+    // --- Auth System ---
+    function login() {
+        const p = document.getElementById("pass").value;
+        // Updated Password to: 22780
+        if (p === "22780") {
+            document.getElementById("login-view").style.display = "none";
+            document.getElementById("prediction-view").style.display = "block";
+            startSystem();
+        } else {
+            alert("Invalid Key!");
+        }
+    }
+
+    // --- Prediction System ---
+    function generateResult() {
+        const resObj = document.getElementById("result");
+        let seed = Math.floor(Date.now() / 30000);
+        let num = (seed * 7 + 13) % 10;
+        let r = ([0, 1, 5, 6, 7].includes(num)) ? "BIG" : "SMALL";
+
+        resObj.innerText = r;
+
+        if (r === "BIG") {
+            resObj.style.color = "#BF40BF"; // Purple
+            resObj.style.textShadow = "0 0 15px #BF40BF";
+        } else {
+            resObj.style.color = "#FF0000"; // Red
+            resObj.style.textShadow = "0 0 15px #FF0000";
+        }
+    }
+
+    function startSystem() {
+        const timerObj = document.getElementById("timer");
+
+        setInterval(() => {
+            const now = new Date();
+            const sec = now.getSeconds();
+            let remain = 30 - (sec % 30);
+            timerObj.innerText = "00:" + (remain < 10 ? "0" + remain : remain);
+
+            if (remain === 30 || document.getElementById("result").innerText === "...") {
+                generateResult();
+            }
+        }, 1000);
+    }
+</script>
+
+</body>
+  </html>
